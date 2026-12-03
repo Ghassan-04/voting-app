@@ -1,0 +1,7 @@
+http://vote.localhost {
+    reverse_proxy vote:8080
+}
+
+http://result.localhost {
+    reverse_proxy result:8081
+}

@@ -1,0 +1,4 @@
+# Direct runtime dependencies (edit this file, then regenerate requirements.txt)
+Flask>=3.0,<4
+redis>=5.0,<6
+gunicorn>=22,<24

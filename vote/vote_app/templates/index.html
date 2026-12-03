@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cast your vote</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>What do you prefer?</h1>
+    <div class="buttons">
+      <button type="button" class="option a" data-option="a">{{ label_a }}</button>
+      <button type="button" class="option b" data-option="b">{{ label_b }}</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="{{ url_for('static', filename='vote.js') }}"></script>
+</body>
+</html>

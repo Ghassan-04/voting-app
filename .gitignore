@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Node
+node_modules/
+# .NET
+bin/
+obj/
+TestResults/
+# Env files with real values
+.env*
+*.env.local
+/secrets
