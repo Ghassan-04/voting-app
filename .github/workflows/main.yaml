@@ -1,0 +1,50 @@
+name: voting-app-workflow
+on: 
+  pull_request:
+    branches:
+      - main
+jobs:
+  handolint:
+    name: handolint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: hadolint-result
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ./result/Dockerfile
+      - name: hadolint-vote
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ./vote/Dockerfile
+      - name: hadolint-seed
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ./seed/dockerfile
+      - name: hadolint-worker
+      - uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: ./worker/dockerfile
+      - name: compose-conf
+        run: | 
+            set -e # to stop the script if the commanf failed
+            docker compose -f compose.yaml -f compose.overrid.yaml config --quiet # without output the configurations
+            docker compose -f compose.yaml -f compose.overrid.yaml build ## replace it with production one
+  smoke-test:
+  depends-on:
+    need: handolint
+    runs-on: ubuntu-latest
+    steps:
+      - name: start the stack
+        run: |
+          set -e
+          docker compose -f compose.yaml -f compose.overrid.yaml up
+      - name: casts a one vote
+        run: |
+
+          curl -X POST "http://localhost:8080/vote" \
+          -H "Content-Type: application/json" \
+          -d '{"option":"b"}
+          before=$( docker compose exec -T db -tAc psql -U )
+                  
+

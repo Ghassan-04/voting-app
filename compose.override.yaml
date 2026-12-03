@@ -1,0 +1,15 @@
+services:
+  vote:
+    command: flask --app vote_app:create_app run --debug --host=0.0.0.0 --port=8080
+    working_dir: /app
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./vote:/app
+  result:
+    command: npm run dev:watch
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./result:/app
+      - /app/node_modules
