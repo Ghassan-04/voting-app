@@ -1,13 +1,11 @@
-
 services:
   proxy:
-    #build: ./nginx
     image: caddy:2-alpine
     container_name: caddy
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data # to presever cerificate
-      - caddy_config:/config   
+      - caddy_data:/data
+      - caddy_config:/config
     depends_on:
       - vote
       - result
@@ -16,27 +14,39 @@ services:
   vote:
     build: ./vote
     depends_on:
-      - redis
+      redis:
+        condition: service_healthy
     env_file:
       - .env
+    environment: &hosts
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      REDIS_QUEUE_NAME: votes
     networks:
       - forentend
       - backend
   worker:
     build: ./worker
     depends_on:
-      - redis
-      - db
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
     env_file:
       - .env
+    environment: *hosts
     networks:
       - backend
   result:
     build: ./result
     env_file:
       - .env
+    environment: *hosts
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - forentend
       - backend
@@ -57,7 +67,7 @@ services:
     container_name: db
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d:ro #########
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     env_file:
       - .env
     healthcheck:
@@ -66,11 +76,12 @@ services:
       timeout: 5s
       retries: 3
     networks:
-      - backend 
+      - backend
   seed:
     build: ./seed
     env_file:
       - .env
+    environment: *hosts
     profiles:
       - seed
     networks:
