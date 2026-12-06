@@ -13,19 +13,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: hadolint-result
-      - uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./result/Dockerfile
       - name: hadolint-vote
-      - uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./vote/Dockerfile
       - name: hadolint-seed
-      - uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./seed/dockerfile
       - name: hadolint-worker
-      - uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./worker/dockerfile
       - name: compose-conf
