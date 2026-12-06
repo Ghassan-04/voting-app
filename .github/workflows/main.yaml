@@ -34,6 +34,12 @@ jobs:
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./worker/dockerfile
+      - name: Create .env file
+        run: |
+          cat > .env <<EOF
+          REDIS_PASSWORD=${{ secrets.REDIS_PASSWORD }}
+          POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+          EOF
 
       - name: compose-conf
         run: |
