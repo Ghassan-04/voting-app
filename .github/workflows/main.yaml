@@ -34,37 +34,37 @@ jobs:
             docker compose -f compose.yaml -f compose.overrid.yaml config --quiet # without output the configurations
             docker compose -f compose.yaml -f compose.overrid.yaml build ## replace it with production one
   smoke-test:
-  depends-on:
-    need: handolint
-    runs-on: ubuntu-latest
-    steps:
-      - name: start the stack
-        run: |
-          set -e
-          docker compose -f compose.yaml -f compose.overrid.yaml up
-      - name: casts a one vote
-        run: |
-          before=$(docker compose exec -T db \
-            psql -U "${{ vars.POSTGRES_USER }}" \
-                -d "${{ vars.POSTGRES_DB }}" \
-                -tAc "SELECT COUNT(*) FROM votes WHERE selected_option = 'b';")
+    depends-on:
+      need: handolint
+      runs-on: ubuntu-latest
+      steps:
+        - name: start the stack
+          run: |
+            set -e
+            docker compose -f compose.yaml -f compose.overrid.yaml up
+        - name: casts a one vote
+          run: |
+            before=$(docker compose exec -T db \
+              psql -U "${{ vars.POSTGRES_USER }}" \
+                  -d "${{ vars.POSTGRES_DB }}" \
+                  -tAc "SELECT COUNT(*) FROM votes WHERE selected_option = 'b';")
 
-          curl -X POST "http://localhost:8080/vote" \
-          -H "Content-Type: application/json" \
-          -d '{"option":"b"}'
+            curl -X POST "http://localhost:8080/vote" \
+            -H "Content-Type: application/json" \
+            -d '{"option":"b"}'
 
-          for i in {1..10}
-          do 
-            after=$(docker compose exec -T db \
-            psql -U "${{ vars.POSTGRES_USER }}" \
-                -d "${{ vars.POSTGRES_DB }}" \
-                -tAc "SELECT COUNT(*) FROM votes WHERE selected_option = 'b';")
-            if [ $after -gt $before ]; then 
-              echo "done";
-              exit 0;
-            fi
-            sleep 1
-          done
+            for i in {1..10}
+            do 
+              after=$(docker compose exec -T db \
+              psql -U "${{ vars.POSTGRES_USER }}" \
+                  -d "${{ vars.POSTGRES_DB }}" \
+                  -tAc "SELECT COUNT(*) FROM votes WHERE selected_option = 'b';")
+              if [ $after -gt $before ]; then 
+                echo "done";
+                exit 0;
+              fi
+              sleep 1
+            done
   trivy-scan:
     name: Trivy Security Scan
     runs-on: ubuntu-latest
