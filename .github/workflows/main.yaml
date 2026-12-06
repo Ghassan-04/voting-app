@@ -38,8 +38,8 @@ jobs:
       - name: compose-conf
         run: |
           set -e # stop the script if a command fails
-          docker compose -f compose.yaml -f compose.overrid.yaml config --quiet # validate config without printing it
-          docker compose -f compose.yaml -f compose.overrid.yaml build # replace with the production one
+          docker compose -f compose.yaml -f compose.override.yaml config --quiet # validate config without printing it
+          docker compose -f compose.yaml -f compose.override.yaml build # replace with the production one
 
   smoke-test:
     name: Smoke test
