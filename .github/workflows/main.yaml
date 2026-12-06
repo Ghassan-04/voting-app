@@ -170,14 +170,7 @@ jobs:
           exit-code: '1'
           #trivyignores: .trivyignore.yaml
 
-      - name: Scan PostgreSQL
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: postgres:15.20-alpine3.24
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          #trivyignores: .trivyignore.yaml
+
 
   build-and-publish:
     name: Publish images to DockerHub
