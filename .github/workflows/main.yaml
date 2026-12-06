@@ -51,13 +51,13 @@ jobs:
       - name: start the stack
         run: |
           set -e
-          docker compose -f compose.yaml -f compose.overrid.yaml up -d --build --wait
+          docker compose -f compose.yaml -f compose.override.yaml up -d --build --wait
 
       - name: cast one vote
         run: |
           set -e
           count_votes() {
-            docker compose -f compose.yaml -f compose.overrid.yaml exec -T db \
+            docker compose -f compose.yaml -f compose.override.yaml exec -T db \
               psql -U "${{ vars.POSTGRES_USER }}" \
                    -d "${{ vars.POSTGRES_DB }}" \
                    -tAc "SELECT COUNT(*) FROM votes WHERE selected_option = 'b';"
@@ -83,11 +83,11 @@ jobs:
 
       - name: dump logs on failure
         if: failure()
-        run: docker compose -f compose.yaml -f compose.overrid.yaml logs
+        run: docker compose -f compose.yaml -f compose.override.yaml logs
 
       - name: tear down
         if: always()
-        run: docker compose -f compose.yaml -f compose.overrid.yaml down -v
+        run: docker compose -f compose.yaml -f compose.override.yaml down -v
 
   trivy-scan:
     name: Trivy Security Scan
@@ -99,7 +99,7 @@ jobs:
 
       - name: Build all images
         run: |
-          docker compose -p voting-app -f compose.yaml build
+          docker compose -p voting-app -f compose.yaml -f compose.override.yaml build
 
       - name: Scan Vote
         uses: aquasecurity/trivy-action@v0.36.0
