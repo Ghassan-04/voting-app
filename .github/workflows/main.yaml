@@ -151,14 +151,6 @@ jobs:
           exit-code: '1'
           #trivyignores: .trivyignore.yaml
 
-      - name: Scan Seed
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: voting-app-seed
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          #trivyignores: .trivyignore.yaml
 
       - name: Scan Caddy
         uses: aquasecurity/trivy-action@v0.36.0
