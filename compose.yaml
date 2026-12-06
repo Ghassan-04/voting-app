@@ -1,13 +1,11 @@
-
 services:
   proxy:
-    #build: ./nginx
     image: caddy:2-alpine
     container_name: caddy
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data # to presever cerificate
-      - caddy_config:/config   
+      - caddy_data:/data
+      - caddy_config:/config
     depends_on:
       - vote
       - result
@@ -18,6 +16,8 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+    env_file:
+      - .env
     environment: &hosts
       REDIS_HOST: redis
       REDIS_PORT: "6379"
@@ -34,11 +34,15 @@ services:
         condition: service_healthy
       db:
         condition: service_healthy
-      environment: *hosts
+    env_file:
+      - .env
+    environment: *hosts
     networks:
       - backend
   result:
     build: ./result
+    env_file:
+      - .env
     environment: *hosts
     depends_on:
       db:
@@ -49,7 +53,8 @@ services:
   redis:
     image: redis:8.8.4-trixie
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
-    environment: *hosts
+    env_file:
+      - .env
     networks:
       - backend
     healthcheck:
@@ -62,17 +67,20 @@ services:
     container_name: db
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./db/init:/docker-entrypoint-initdb.d:ro #########
-    environment: *hosts
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    env_file:
+      - .env
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 3
     networks:
-      - backend 
+      - backend
   seed:
     build: ./seed
+    env_file:
+      - .env
     environment: *hosts
     profiles:
       - seed
