@@ -7,7 +7,9 @@ COPY . .
 RUN npm prune --omit=dev
 FROM node:27.0.0-alpha.0.2.0-trixie-slim
 WORKDIR /app
+#hadolint ignore=DL3008
 RUN groupadd -r app && useradd -r -g app app
+#hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*

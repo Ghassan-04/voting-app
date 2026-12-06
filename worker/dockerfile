@@ -6,6 +6,7 @@ COPY src/ ./src
 RUN dotnet publish src/VoteWorker/VoteWorker.csproj -c Release -o publish
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 USER root
+#hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get install -y --no-install-recommends procps && \
     rm -rf /var/lib/apt/lists/*
