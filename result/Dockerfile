@@ -1,4 +1,4 @@
-FROM node:27.0.0-alpha.0.2.0-trixie-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -6,7 +6,7 @@ COPY . .
 # RUN npm run build
 RUN npm prune --omit=dev
 
-FROM node:27.0.0-alpha.0.2.0-trixie-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 
 # hadolint ignore=DL3008

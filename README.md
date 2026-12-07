@@ -5,7 +5,7 @@
 
 1. Clone the repository:
 
-   git clone https://github.com/username/voting-app.git
+   git clone https://github.com/Ghassan-04/voting-app.git
    cd voting-app
 
 2. Start the application:

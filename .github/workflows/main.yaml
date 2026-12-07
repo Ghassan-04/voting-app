@@ -188,14 +188,19 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
+      - name: Generate OCI labels
+        id: meta
+        uses: docker/metadata-action@v5
 
       - name: Build and push Vote image
         uses: docker/build-push-action@v7
         with:
           context: ./vote
+          platforms: linux/amd64
           file: ./vote/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/voting-app-vote:${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }} 
           cache-from: type=gha,scope=voting-app-vote
           cache-to: type=gha,mode=max,scope=voting-app-vote
 
@@ -203,9 +208,11 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./result
+          platforms: linux/amd64
           file: ./result/Dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/voting-app-result:${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }} 
           cache-from: type=gha,scope=voting-app-result
           cache-to: type=gha,mode=max,scope=voting-app-result
 
@@ -213,9 +220,11 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./worker
+          platforms: linux/amd64
           file: ./worker/dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/voting-app-worker:${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }} 
           cache-from: type=gha,scope=voting-app-worker
           cache-to: type=gha,mode=max,scope=voting-app-worker
 
@@ -223,9 +232,11 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./seed
+          platforms: linux/amd64
           file: ./seed/dockerfile
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/voting-app-seed:${{ github.sha }}
+          labels: ${{ steps.meta.outputs.labels }} 
           cache-from: type=gha,scope=voting-app-seed
           cache-to: type=gha,mode=max,scope=voting-app-seed
 

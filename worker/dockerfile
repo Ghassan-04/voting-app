@@ -1,11 +1,11 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 COPY src/VoteWorker/VoteWorker.csproj src/VoteWorker/
 RUN dotnet restore src/VoteWorker/VoteWorker.csproj
 COPY src/ ./src
 RUN dotnet publish src/VoteWorker/VoteWorker.csproj -c Release -o publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 
 # hadolint ignore=DL3008
