@@ -13,3 +13,8 @@ TestResults/
 .env*
 *.env.local
 /secrets
+result/secrets/
+vote/secrets/
+.env
+.env.*
+!.env.example
